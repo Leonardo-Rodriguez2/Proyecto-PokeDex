@@ -10,11 +10,9 @@ import { CommonModule } from '@angular/common';
 })
 export class PokemonCardComponent {
   @Input() pokemons: any[] = [];
-  // Usa @Output para emitir un evento
   @Output() cardClicked = new EventEmitter<any>();
 
   onCardClick(pokemon: any): void {
-    // Cuando se hace clic, emite el evento con los datos del Pokémon
     this.cardClicked.emit(pokemon);
   }
 }

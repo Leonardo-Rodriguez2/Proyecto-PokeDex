@@ -10,5 +10,4 @@ import { HeaderNavComponent } from './components/header.nav/header.nav.component
   styleUrl: './app.component.css'
 })
 export class AppComponent {
-  public title = 'PokeDex';
 }

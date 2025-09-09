@@ -24,7 +24,6 @@ export class PokemonsPageComponent {
   public isLoading = true;
   public hasError = false;
 
-  // Variables para la modal
   public isModalOpen = false;
   public selectedPokemon: any = null;
   public selectedPokemonDetails: any = null;
@@ -90,8 +89,6 @@ export class PokemonsPageComponent {
   openModal(pokemon: any): void {
     this.selectedPokemon = pokemon;
     this.isLoading = true;
-    // Eliminamos esta línea para que el modal no se abra antes de tener los datos.
-    // this.isModalOpen = true;
 
     this.pokemonsListService.getPokemonSpecies(pokemon.speciesUrl).subscribe({
       next: (speciesData: any) => {
@@ -108,7 +105,6 @@ export class PokemonsPageComponent {
             )?.flavor_text || 'No description available.',
           evolutionChainUrl: speciesData.evolution_chain.url,
         };
-        // Movemos la apertura del modal aquí para asegurar que los datos estén listos.
         this.isModalOpen = true;
         this.isLoading = false;
       },
